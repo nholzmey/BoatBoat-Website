@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFL Apex Ensemble · BoatBoat</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2f;--panel2:#17243a;--text:#ecf3ff;--muted:#a4b6d0;--line:#2b3b55;--accent:#75b7ff;--good:#57e0a5;--warn:#f4c95d;--bad:#ff9696}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#08101d,#0e1728 570px,#0b1220);min-height:100vh;color:var(--text);font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1400px;margin:auto;padding:22px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+.nav a,button,select{color:var(--text);font:inherit;text-decoration:none;border:1px solid var(--line);border-radius:10px;background:#0e1829;padding:9px 13px;cursor:pointer}
+.nav a.active,button[aria-pressed=true]{background:#203657;border-color:#4c78aa;color:#fff}
+:is(button,a,select,summary):hover{border-color:var(--accent);color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.035em}h2{font-size:19px;letter-spacing:-.015em}h3{font-size:15px}
+.muted,.small,.label{color:var(--muted)}.small,.label,small{font-size:12px}.label{font-weight:550}.green{color:var(--good)}.blue{color:var(--accent)}.amber{color:var(--warn)}.red{color:var(--bad)}
+.head,.between,.toolbar,.group,.odds,.pick,.row,.tip,.team,.edge,.meet{display:flex;align-items:center;gap:9px}
+.head,.between,.toolbar,.pick,.row,.edge{justify-content:space-between}.head,.toolbar,.group,.between{flex-wrap:wrap}.head{align-items:flex-end;gap:12px}
+.head h1{display:flex;align-items:center;gap:10px}.head svg{width:31px;height:31px}
+#status{font-size:12px}.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.metric,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0}
+.metric{padding:12px 15px;display:flex;flex-direction:column;justify-content:center}.metric b{font-size:21px;letter-spacing:-.025em}.metric span{font-size:12px;color:var(--muted)}
+.toolbar{margin:18px 0 13px}.toolbar button,.toolbar select{padding:7px 11px;font-size:13px;border-radius:8px}
+.sort{display:flex;gap:9px;align-items:center}.sort select{max-width:100%}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(417px,100%),1fr));gap:14px;align-items:start}
+.card{padding:15px;box-shadow:0 6px 22px #0003;min-width:0}
+.kicker{font-size:12px;color:var(--muted);font-weight:550}
+.tag{font-size:10.5px;font-weight:750;text-transform:uppercase;letter-spacing:.045em;padding:3px 8px;border-radius:99px;background:#22334f;color:#bed8ff}
+.tag.green{color:#8cf0ba;background:#123d2d}.tag.red{background:#4a2328;color:#ffaaaa}.tag.amber{background:#45381c;color:#ffdf8b}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:13px 0;gap:7px}
+.team{min-width:0;line-height:1.25;gap:10px}.team.right{justify-content:flex-end;text-align:right}
+.team strong{font-size:17px;display:block;letter-spacing:-.02em}.city{font-size:12px;color:var(--muted);display:block}
+.logo{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 4px #0006);flex:0 0 auto}.abbr{display:inline-grid;place-items:center;color:var(--muted);background:#203657;border-radius:50%;font-weight:bold;font-size:12px;width:39px;height:39px}
+.middle{font-size:18px;font-weight:700;white-space:nowrap;text-align:center}.middle.at{font-size:13px;color:var(--muted)}
+.pick{background:var(--panel2);border-radius:10px;padding:10px 12px 11px;gap:7px}.pick strong{display:block;font-size:17px;letter-spacing:-.02em}.pick .prob{font-size:24px;letter-spacing:-.045em;color:var(--accent)}
+.lean{display:flex;justify-content:space-between;font-size:12px;font-weight:620;margin:10px 0 5px}
+.bar{display:flex;height:6px;gap:3px;overflow:hidden;border-radius:5px;background:#101a2d}.bar span{background:#425777}.bar .lead{background:#65acff}
+.result{margin-top:10px;padding:8px 10px;border-radius:7px;background:#0c1627;border-left:3px solid currentColor;font-weight:600}
+.odds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:11px}
+.pill{text-align:center;background:#0c1627;border:1px solid var(--line);border-radius:8px;padding:6px 3px}.pill .small{font-size:11.5px}.pill b{display:block;font-size:14px}
+.bet{margin-top:9px;padding:7px 9px;border-left:3px solid var(--accent);background:#0c1627;font-size:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}summary::marker{font-size:12px}
+.card details{margin-top:11px;border-top:1px solid var(--line);padding-top:10px}
+.card summary{font-size:13px}.card summary span{float:right;color:var(--muted);font-weight:500;font-size:12px}
+.row{padding:5px 0;font-size:13px}.row span:first-child{color:var(--muted)}
+.block{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.detail h3{margin:12px 0 4px}.detail p{margin:9px 0}
+.expert{display:grid;grid-template-columns:minmax(92px,1.1fr) 1.2fr 78px;gap:8px;align-items:center;font-size:12px;padding:4px 0}
+.expert .bar{background:#344663;height:5px}.expert b{text-align:right;font-size:12px;font-weight:600}
+.panel{padding:16px;margin-top:18px}.panel p{margin:11px 0;max-width:90ch}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:13px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--muted)}td:first-child,th:first-child{text-align:left;padding-left:2px}
+.scroll{overflow:auto}.section{margin:28px 0 8px}.section .small{margin-top:3px}
+.charts,.audit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(415px,100%),1fr));gap:14px}.chart img{max-width:100%;margin-top:12px;border-radius:8px}
+.audit>div{min-width:0}.audit h3{margin:14px 0 6px}
+.empty{padding:26px;text-align:center;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1;color:var(--muted)}
+.foot{font-size:12px;color:var(--muted);line-height:1.65;padding:20px 0 30px}.foot a{color:var(--accent)}
+[hidden]{display:none!important}
+@media(max-width:900px){.summary{grid-template-columns:repeat(6,1fr)}.metric{grid-column:span 2}.metric:nth-child(n+4){grid-column:span 3}.wrap{padding:16px}.head h1{font-size:26px}}
+@media(max-width:600px){.wrap{padding:12px}.nav{gap:6px;margin-bottom:19px}.nav a{font-size:12.5px;border-radius:8px;padding:7px 9px}.head h1{font-size:24px}.summary{gap:6px;margin:13px 0}.metric{padding:9px}.metric b{font-size:18px}.metric span{font-size:11px}.team{gap:5px}.team strong{font-size:15px}.city{font-size:11px}.logo{width:34px;height:34px}.card{padding:12px}.pick strong{font-size:16px}.pick .prob{font-size:22px}.toolbar .group{gap:5px}.toolbar button{padding:6px 8px}.panel{padding:12px}.toolbar{margin-top:12px}#status{font-size:11px}.sort{width:100%;justify-content:space-between}}
+@media(max-width:380px){.logo{width:29px;height:29px}.team strong{font-size:13px}.city{font-size:10px}.middle{font-size:14px}.metric span{font-size:10px}.metric b{font-size:16px}.head h1{font-size:22px}.pick strong{font-size:14px}}
+</style></head>
+<body><main class="wrap">
+<nav class="nav" aria-label="NFL models">
+<a href="index.html" data-k="all_years">All Years</a><a href="2021-plus.html" data-k="recent">2021+</a><a href="reward.html" data-k="reward">Reward</a><a href="comparison.html" data-k="comparison">Comparison</a><a href="savant.html" data-k="savant">Savant Fusion</a><a href="apex.html" data-k="apex" class="active" aria-current="page">Apex</a><a href="postseason.html">Postseason</a><a href="../mlb/index.html">MLB</a>
+</nav>
+<div class="head">
+<div><h1><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#75b7ff" d="M16 2 31 29h-7L16 14 8 29H1z"/><path fill="#57e0a5" d="M16 20 21 29H11z"/></svg>NFL Apex Ensemble</h1><div class="muted" id="subtitle">Loading weekly predictions…</div></div>
+<div class="group"><span class="muted" id="status" aria-live="polite"></span><select id="week" aria-label="Prediction week" hidden></select></div></div>
+<div id="summary" class="summary"></div>
+<div id="tools" class="toolbar" hidden>
+<div class="group" role="group" aria-label="Game status"><button data-filter="all" aria-pressed="true">All games</button><button data-filter="pre" aria-pressed="false">Upcoming</button><button data-filter="live" aria-pressed="false">Live</button><button data-filter="final" aria-pressed="false">Final</button></div>
+<div class="sort"><span class="small" id="shown"></span><select id="sort" aria-label="Sort games"><option value="time">Kickoff time</option><option value="high">Highest confidence</option><option value="low">Closest calls</option><option value="votes">Most agreement</option></select></div>
+</div>
+<div class="games" id="games"></div>
+<section id="record" hidden></section>
+<details class="panel" id="audit" hidden><summary>Model validation and historical results</summary><div id="validation"></div></details>
+<footer class="foot" id="footer"></footer>
+</main>
+<!--APEX_EMBED-->
+<script>
+"use strict";
+const $=id=>document.getElementById(id), pct=v=>v==null?"—":(100*v).toFixed(1)+"%", num=(v,d=1)=>v==null?"—":Number(v).toFixed(d), sign=(v,d=0)=>v==null?"—":(v>0?"+":"")+num(v,d);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const snapshot=window.APEX_PREVIEW||null, embeds=window.APEX_LOGOS||{};
+const roundNames={REG:"Regular season",WC:"Wild Card",DIV:"Divisional round",CON:"Conference championships",SB:"Super Bowl",POST:"Playoffs"};
+let current=null,archive=[],active=null,filter="all",busy=false;
+const weekID=w=>String(w.season)+"-"+String(w.week);
+const timeStamp=s=>new Date(s).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short",timeZone:"America/Chicago"});
+function imageFor(abbr){
+ const code=String(abbr||"").toUpperCase();
+ if(!/^[A-Z]{2,3}$/.test(code))return "";
+ const key=({LA:"lar",WAS:"wsh",JAC:"jax"})[code]||code.toLowerCase();
+ return '<img alt="" width="42" height="42" class="logo" src="'+(embeds[code]||'https://a.espncdn.com/i/teamlogos/nfl/500/'+key+'.png')+'" onerror="this.outerHTML=\'&lt;span class=abbr&gt;'+code+'&lt;/span&gt;\'">';
+}
+function team(g,side){
+ const words=String(g[side+"_team"]||"TBD").split(" "), name=words.pop(),logo=imageFor(g[side+"_team_abbr"]);
+ const label='<div><span class="city">'+esc(words.join(" "))+'</span><strong>'+esc(name)+'</strong></div>';
+ return '<div class="team '+(side==="home"?"right":"")+'">'+(side==="home"?label+logo:logo+label)+'</div>';
+}
+function kickoff(g){
+ if(g.kickoff_utc)return timeStamp(g.kickoff_utc);
+ return esc(g.gameday)+" · "+esc(g.gametime||"TBD")+" ET";
+}
+function row(l,r){return '<div class="row"><span>'+esc(l)+'</span><b>'+esc(r)+'</b></div>'}
+function pill(l,r){return '<div class="pill"><span class="small">'+esc(l)+'</span><b>'+esc(r)+'</b></div>'}
+function metric(l,v){return '<div class="metric"><span>'+esc(l)+'</span><b>'+esc(v)+'</b></div>'}
+function edge(v,h,a,d=1,suffix=""){return v==null?"—":(v===0?"Even":(v>0?h:a)+" +"+num(Math.abs(v),d)+suffix)}
+function trackRecord(g){
+ if(active!==current)return "";
+ const e=current.evaluation, group=e?.bins?.find(b=>g.prediction_confidence>=b.lo&&g.prediction_confidence<b.hi);
+ if(!group)return "";
+ const correct=Math.round(group.games*group.observed), start=e.seasons[0].season, end=e.holdout.season-1;
+ return '<h3>How similar picks performed</h3><p class="small">In '+Number(start)+'–'+Number(end)+' season tests, '+
+  Math.round(100*group.lo)+'–'+Math.round(100*group.hi)+'% favorites won <b>'+correct+' of '+Number(group.games)+
+  ' games ('+pct(group.observed)+')</b>. Groups use the probability assigned by Apex. Ties are excluded.</p>';
+}
+function detail(g,h,a){
+ const x=g.matchup||{}, voters=Object.entries(g.expert_home_probabilities||{}), m=g.home_margin;
+ const range=(r)=>r?r.map(p=>num(p)).join(" to "):"—";
+ const lines=voters.sort((x,y)=>y[1]-x[1]).map(([l,v])=>'<div class="expert"><span>'+esc(l)+'</span><div class="bar"><span class="lead" style="width:'+Math.round(100*v)+'%"></span></div><b>'+esc(h)+' '+pct(v)+'</b></div>').join("");
+ return '<details data-game="'+esc(g.game_id)+'"><summary>Matchup details <span>'+Number(g.support)+' / '+voters.length+' agree</span></summary><div class="detail">'+
+ '<h3>Scoring forecast</h3>'+row("Expected score",a+" "+num(g.projected_away_points)+" · "+h+" "+num(g.projected_home_points))+
+ row("Expected total",num(g.total_points))+row(h+" margin · 80% range",range(g.margin_interval))+row("Total · 80% range",range(g.total_interval))+
+ '<p class="small">Ranges use errors from earlier seasons. The winner and point margin are estimated separately.'+((m>=0)!==g.home_pick?' The two estimates favor different sides in this close game.':'')+'</p>'+
+ trackRecord(g)+'<h3>Pregame comparisons</h3>'+row("Elo rating",edge(x.elo,h,a,0))+row("Adjusted pass EPA",edge(x.adj_pass,h,a,3))+row("Adjusted rush EPA",edge(x.adj_rush,h,a,3))+row("Net EPA per play",edge(x.net_epa,h,a,3))+row("Rest advantage",edge(x.rest,h,a,0,"d"))+
+ '<p class="small">EPA measures expected points added per play. These comparisons describe each matchup. Model weights are learned separately.</p>'+
+ '<h3>Expert home-win probabilities</h3>'+lines+'<p class="small">The ensemble learns each expert’s influence from prior seasons. Its pick can differ from the majority vote.</p>'+
+ (g.current_captured_at?'<div class="small">FanDuel quote · '+esc(timeStamp(g.current_captured_at))+'</div>':'')+'</div></details>';
+}
+function card(g){
+ const a=g.away_team_abbr,h=g.home_team_abbr,pre=!g.is_final&&!g.is_live,live=g.is_live;
+ const has=g.home_win_probability!=null&&g.predicted_winner;
+ let badge=g.is_final?"Final":live?"Live":g.pick_locked?"Score pending":g.matchup?.venue===0?"Neutral site":"Scheduled", color=live?"amber":"";
+ const done=g.prediction_result;
+ if(g.is_final){
+   if(done==="correct"){badge="Correct";color="green"}
+   else if(done==="incorrect"){badge="Incorrect";color="red"}
+   else badge=g.is_tie?"Tie":"Unscored";
+ }
+ const score=pre?"@":esc(g.away_score??"—")+" – "+esc(g.home_score??"—");
+ const head='<div class="between kicker"><span>'+kickoff(g)+'</span><span class="tag '+color+'">'+esc(badge)+'</span></div>'+
+ '<div class="teams">'+team(g,"away")+'<div class="middle '+(pre?"at":"")+'">'+score+'</div>'+team(g,"home")+'</div>';
+ const result=g.is_final?'<div class="result '+color+'">'+(g.is_tie?"Final · Tie":"Final · "+esc(g.actual_winner||"Result pending"))+'</div>':live?'<div class="result amber">'+esc(g.game_status||"In progress")+'</div>':"";
+ if(!has)return '<article class="card">'+head+'<div class="pick muted">No pregame pick was recorded.</div>'+result+'</article>';
+ const margin=edge(g.home_margin,h,a).replace(" +"," by ");
+ const pick='<div class="pick"><div><div class="label">'+(g.pick_locked?"Locked pick":"Pick")+'</div><strong>'+esc(g.predicted_winner)+'</strong></div><b class="prob">'+pct(g.prediction_confidence)+'</b></div>'+
+ '<div class="lean"><span class="'+(!g.home_pick?"blue":"muted")+'">'+esc(a)+' '+pct(g.away_win_probability)+'</span><span class="muted">Win probability</span><span class="'+(g.home_pick?"blue":"muted")+'">'+esc(h)+' '+pct(g.home_win_probability)+'</span></div>'+
+ '<div class="bar"><span class="'+(!g.home_pick?"lead":"")+'" style="flex:'+Number(g.away_win_probability)+'"></span><span class="'+(g.home_pick?"lead":"")+'" style="flex:'+Number(g.home_win_probability)+'"></span></div>'+
+ '<div class="between small" style="padding-top:8px"><span>Margin <b style="color:var(--text)">'+esc(margin)+'</b></span><span>Projected total <b style="color:var(--text)">'+num(g.total_points)+'</b></span></div>';
+ const get=k=>g["current_"+k]??g["pregame_"+k];
+ const odds='<div class="odds">'+pill(a+" ML",sign(get("away_moneyline")))+pill(h+" ML",sign(get("home_moneyline")))+pill("FanDuel total",get("total")??"—")+'</div>';
+ const bet=g.simulated_bet_team?'<div class="bet">Simulated $'+num(g.simulated_bet_stake,0)+' · '+esc(g.simulated_bet_team)+' '+sign(g.simulated_bet_moneyline)+' · '+esc(g.simulated_bet_status)+(g.simulated_bet_profit_loss==null?"":" · $"+sign(g.simulated_bet_profit_loss,2))+'</div>':"";
+ return '<article class="card">'+head+pick+result+odds+bet+detail(g,h,a)+'</article>';
+}
+function render(){
+ if(!active)return;
+ const list=active.games||[], graded=list.filter(g=>typeof g.prediction_correct==="boolean"),
+ best=list.filter(g=>g.predicted_winner&&!g.pick_locked).sort((a,b)=>b.prediction_confidence-a.prediction_confidence)[0];
+ $("subtitle").textContent=active.season+" · Week "+active.week+" · "+(roundNames[active.game_type]||active.game_type);
+ $("summary").innerHTML=metric("Games",list.length)+metric("Live",list.filter(g=>g.is_live).length)+metric("Completed",list.filter(g=>g.is_final).length)+metric("Correct / graded",graded.length?graded.filter(g=>g.prediction_correct).length+" / "+graded.length:"—")+(best?metric("Top probability",(best.home_pick?best.home_team_abbr:best.away_team_abbr)+" · "+pct(best.prediction_confidence)):metric("Week accuracy",graded.length?pct(graded.filter(g=>g.prediction_correct).length/graded.length):"—"));
+ const games=list.filter(g=>filter==="all"||(filter==="pre"&&!g.is_final&&!g.is_live&&!g.pick_locked)||(filter==="live"&&g.is_live)||(filter==="final"&&g.is_final));
+ const sort=$("sort").value;
+ games.sort((x,y)=>sort==="time"?String(x.kickoff_utc||x.gameday).localeCompare(String(y.kickoff_utc||y.gameday)):sort==="low"?(x.prediction_confidence??2)-(y.prediction_confidence??2):sort==="votes"?(y.support||0)-(x.support||0):(y.prediction_confidence||0)-(x.prediction_confidence||0));
+ const keep=new Set(Array.from(document.querySelectorAll("details[data-game][open]"),d=>d.dataset.game));
+ $("shown").textContent=games.length+" of "+list.length+" games";
+ $("games").innerHTML=games.map(card).join("")||'<div class="empty">No games match this filter.</div>';
+ document.querySelectorAll("details[data-game]").forEach(d=>{if(keep.has(d.dataset.game))d.open=true});
+ $("tools").hidden=false;
+ $("status").textContent=(snapshot?"Snapshot · ":active!==current?"Archived · ":"Updated · ")+timeStamp(active.generated_at);
+}
+function choose(filterKey){
+ filter=filterKey;
+ document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(filter===b.dataset.filter)));
+ render();
+}
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>choose(b.dataset.filter));
+$("sort").onchange=render;
+$("week").onchange=()=>{active=[current,...archive].find(w=>weekID(w)===$("week").value)||current;choose("all")};
+function report(){
+ const v=current.evaluation,t=current.training;
+ if(!v||!t)return;
+ const a=v.holdout;
+ $("audit").hidden=false;
+ $("validation").innerHTML='<p>The model correctly picked <b>'+a.wins+' of '+a.games+' games ('+pct(a.accuracy)+')</b> in the '+a.season+' holdout. The estimated 95% interval is '+pct(a.ci[0])+' to '+pct(a.ci[1])+'. Ties are excluded from win accuracy.</p>'+
+ '<div class="audit"><div><h3>Season tests</h3><div class="scroll"><table><thead><tr><th>Season</th><th>Games</th><th>Correct</th><th>Accuracy</th><th>Brier</th></tr></thead><tbody>'+
+ [...v.seasons].reverse().map(s=>'<tr class="'+(s.season===a.season?"blue":"")+'"><td>'+s.season+'</td><td>'+s.games+'</td><td>'+s.wins+'</td><td>'+pct(s.accuracy)+'</td><td>'+num(s.brier,3)+'</td></tr>').join("")+
+ '</tbody></table></div><p class="small">Each season uses models fit on preceding seasons and ratings updated before each week. Lower Brier scores indicate better probability estimates.</p></div>'+
+ '<div><h3>Confidence vs. actual win rate</h3><div class="scroll"><table><thead><tr><th>Range</th><th>Picks</th><th>Forecast</th><th>Actual</th></tr></thead><tbody>'+
+ v.bins.map(b=>'<tr><td>'+Math.round(b.lo*100)+'–'+Math.round(b.hi*100)+'%</td><td>'+b.games+'</td><td>'+pct(b.mean)+'</td><td>'+pct(b.observed)+'</td></tr>').join("")+
+ '</tbody></table></div><p class="small">These groups use earlier season tests through '+(a.season-1)+'. Each pick’s confidence is the probability of its chosen team winning among decisive results.</p>'+
+ row("Average margin error",num(a.margin_mae)+" points")+row("Average total error",num(a.total_mae)+" points")+
+ row("80% margin range coverage",pct(a.gap_coverage))+'</div></div>'+
+ '<p class="small">'+t.experts+' experts use '+t.features+' pregame features across '+t.history_games.toLocaleString("en-US")+' completed games since '+t.started+'. They combine team strength, opponent-adjusted performance, prior quarterback play, rest and recent form. Quarterback estimates come from earlier games. Confirmed starters, current injuries and odds are excluded. Forecasts for this week use results through '+esc(t.through)+'.</p>';
+ const settled=[current,...archive].flatMap(w=>w.games).filter(g=>typeof g.prediction_correct==="boolean");
+ $("record").hidden=!settled.length||!!snapshot;
+ if(!$("record").hidden){
+   const images=[["accuracy","Weekly accuracy"],["team_accuracy","Team accuracy"]];
+   if(settled.some(g=>["won","lost"].includes(g.simulated_bet_status)))images.push(["betting","Simulated cumulative profit / loss"]);
+   $("record").innerHTML='<div class="section"><h2>Forward record</h2><div class="small">'+settled.filter(g=>g.prediction_correct).length+' correct in '+settled.length+' graded games · Only picks recorded before kickoff count.</div></div><div class="charts">'+images.map(([n,label])=>'<div class="chart panel"><h3>'+label+'</h3><img alt="'+label+'" loading="lazy" src="charts/'+n+'_apex.png?v='+encodeURIComponent(current.generated_at)+'" onerror="this.parentNode.hidden=true"></div>').join("")+'</div>';
+ }
+ $("footer").innerHTML=(snapshot?"Saved weekly snapshot. Live updates and simulated bets are disabled here. ":"Live scores refresh every minute when new data is published. ")+
+ 'FanDuel lines are shown for reference. All bets are simulated. Times are Central.<br>Game data from <a href="https://github.com/nflverse/nflverse-data">nflverse</a> · Team marks via <a href="https://www.espn.com/nfl/teams">ESPN</a>.';
+}
+async function jsonFile(name){
+ const r=await fetch(name+"?v="+Math.floor(Date.now()/60000),{cache:"no-store"});
+ if(!r.ok)throw Error("Missing export");
+ return r.json();
+}
+async function load(){
+ if(busy)return;
+ busy=true;
+ try{
+  const [payload,old]=snapshot?[snapshot,[]]:await Promise.all([jsonFile("week_predictions_apex.json"),jsonFile("week_predictions_apex_history.json").catch(()=>archive)]);
+  if(!Array.isArray(payload.games))throw Error("Invalid export");
+  const prev=active&&active!==current?weekID(active):null;
+  current=payload;archive=Array.isArray(old)?old.filter(w=>weekID(w)!==weekID(current)):[];active=archive.find(w=>weekID(w)===prev)||current;
+  $("week").innerHTML=[current,...archive].map(w=>'<option value="'+esc(weekID(w))+'">'+esc(w.season)+' · W'+esc(w.week)+(w===current?' (current)':'')+'</option>').join("");
+  $("week").value=weekID(active);$("week").hidden=archive.length===0;
+  render();report();
+ }catch(e){
+  $("status").textContent="Waiting for an export";
+  if(!current){$("subtitle").textContent="NFL weekly predictions";$("games").innerHTML='<div class="empty">The first Apex forecast has not arrived. This page will check again automatically.</div>'}
+  else $("status").textContent="Refresh unavailable · Showing saved data from "+timeStamp(active.generated_at);
+ }finally{busy=false}
+}
+load();if(!snapshot)setInterval(load,60000);
+</script></body></html>
