@@ -58,10 +58,10 @@ th,td{padding:8px 12px;border-bottom:1px solid var(--line)}th{font-weight:600;co
 @media(max-width:900px){.summary{grid-template-columns:repeat(6,1fr)}.metric{grid-column:span 2}.metric:nth-child(n+4){grid-column:span 3}.wrap{padding:16px}.head h1{font-size:26px}}
 @media(max-width:600px){.wrap{padding:12px}.nav{gap:6px;margin-bottom:19px}.nav a{font-size:12.5px;border-radius:8px;padding:7px 9px}.head h1{font-size:24px}.summary{gap:6px;margin:13px 0}.metric{padding:9px}.metric b{font-size:18px}.metric span{font-size:11px}.team{gap:5px}.team strong{font-size:15px}.city{font-size:11px}.logo{width:34px;height:34px}.card{padding:12px}.pick strong{font-size:16px}.pick .prob{font-size:22px}.toolbar .group{gap:5px}.toolbar button{padding:6px 8px}.panel{padding:12px}.toolbar{margin-top:12px}#status{font-size:11px}.sort{width:100%;justify-content:space-between}}
 @media(max-width:380px){.logo{width:29px;height:29px}.team strong{font-size:13px}.city{font-size:10px}.middle{font-size:14px}.metric span{font-size:10px}.metric b{font-size:16px}.head h1{font-size:22px}.pick strong{font-size:14px}}
-</style></head>
+</style><script src="nfl-logos.js"></script></head>
 <body><main class="wrap">
 <nav class="nav" aria-label="NFL models">
-<a href="index.html" data-k="all_years">All Years</a><a href="2021-plus.html" data-k="recent">2021+</a><a href="reward.html" data-k="reward">Reward</a><a href="comparison.html" data-k="comparison">Comparison</a><a href="savant.html" data-k="savant">Savant Fusion</a><a href="apex.html" data-k="apex" class="active" aria-current="page">Apex</a><a href="postseason.html">Postseason</a><a href="../mlb/index.html">MLB</a>
+<a href="index.html" data-k="all_years">All Years</a><a href="2021-plus.html" data-k="recent">2021+</a><a href="reward.html" data-k="reward">Reward</a><a href="comparison.html" data-k="comparison">Comparison</a><a href="savant.html" data-k="savant">Savant Fusion</a><a href="apex.html" data-k="apex" class="active" aria-current="page">Apex</a><a href="atlas.html" data-k="atlas">Atlas</a><a href="postseason.html">Postseason</a><a href="../mlb/index.html">MLB</a>
 </nav>
 <div class="head">
 <div><h1><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#75b7ff" d="M16 2 31 29h-7L16 14 8 29H1z"/><path fill="#57e0a5" d="M16 20 21 29H11z"/></svg>NFL Apex Ensemble</h1><div class="muted" id="subtitle">Loading weekly predictions…</div></div>
@@ -86,12 +86,7 @@ const roundNames={REG:"Regular season",WC:"Wild Card",DIV:"Divisional round",CON
 let current=null,archive=[],active=null,filter="all",busy=false;
 const weekID=w=>String(w.season)+"-"+String(w.week);
 const timeStamp=s=>new Date(s).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short",timeZone:"America/Chicago"});
-function imageFor(abbr){
- const code=String(abbr||"").toUpperCase();
- if(!/^[A-Z]{2,3}$/.test(code))return "";
- const key=({LA:"lar",WAS:"wsh",JAC:"jax"})[code]||code.toLowerCase();
- return '<img alt="" width="42" height="42" class="logo" src="'+(embeds[code]||'https://a.espncdn.com/i/teamlogos/nfl/500/'+key+'.png')+'" onerror="this.outerHTML=\'&lt;span class=abbr&gt;'+code+'&lt;/span&gt;\'">';
-}
+function imageFor(abbr){return window.nflLogo(abbr,'logo')}
 function team(g,side){
  const words=String(g[side+"_team"]||"TBD").split(" "), name=words.pop(),logo=imageFor(g[side+"_team_abbr"]);
  const label='<div><span class="city">'+esc(words.join(" "))+'</span><strong>'+esc(name)+'</strong></div>';
