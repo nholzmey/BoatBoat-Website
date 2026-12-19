@@ -1,7 +1,7 @@
 {
   "model_name": "Savant Fusion v3",
   "version": 3,
-  "trained_at": "2026-12-18T04:31:16",
+  "trained_at": "2026-12-19T04:29:43",
   "training_games": 27409,
   "training_start_date": "2015-04-07",
   "training_end_date": "2026-09-24",
@@ -57,14 +57,14 @@
   "selected_strategy": "logistic_stack",
   "selected_calibration": "none",
   "blend_weights": {
-    "catboost_full": 0.07068314137642286,
-    "xgboost_full": 1.2186083135533275e-05,
-    "elastic_full": 0.36774304721771206,
-    "extra_trees_full": 0.4772711511763177,
-    "catboost_recent": 4.9820573985610216e-05,
-    "xgboost_recent": 0.00012965416996397778,
-    "catboost_modern": 0.0840191830137464,
-    "xgboost_modern": 9.181638871578656e-05
+    "catboost_full": 0.0707151246514735,
+    "xgboost_full": 1.2591720028103703e-05,
+    "elastic_full": 0.3677613016572481,
+    "extra_trees_full": 0.4772664639053884,
+    "catboost_recent": 5.127280903198495e-05,
+    "xgboost_recent": 0.00013289140482761552,
+    "catboost_modern": 0.08396613977932282,
+    "xgboost_modern": 9.421407267956423e-05
   },
   "strategy_selection_season": 2021,
   "strategy_selection": [
@@ -152,16 +152,16 @@
       "strategy": "optimized_blend",
       "games": 2429,
       "accuracy": 0.5821325648414986,
-      "brier": 0.2409477585485024,
-      "log_loss": 0.6748431269427259,
-      "roc_auc": 0.6041903662904735
+      "brier": 0.24094769722983833,
+      "log_loss": 0.6748429909368323,
+      "roc_auc": 0.6041944583118503
     },
     {
       "strategy": "logistic_stack",
       "games": 2429,
       "accuracy": 0.5850144092219021,
       "brier": 0.241004112297339,
-      "log_loss": 0.6749343045103302,
+      "log_loss": 0.6749343045103301,
       "roc_auc": 0.6024839933763814
     }
   ],
@@ -172,8 +172,8 @@
     {
       "model": "logistic",
       "games": 2430,
-      "log_loss": 0.6731836022045604,
-      "brier": 0.24006753049771085,
+      "log_loss": 0.67318360220452,
+      "brier": 0.2400675304976657,
       "top30_accuracy": 0.6515775034293553,
       "top30_games": 729,
       "roc_auc": 0.5521683651912319
