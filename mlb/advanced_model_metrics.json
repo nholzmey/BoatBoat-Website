@@ -1,7 +1,7 @@
 {
   "model_name": "Savant Fusion v3",
   "version": 3,
-  "trained_at": "2026-12-26T04:30:31",
+  "trained_at": "2026-12-27T04:30:28",
   "training_games": 27409,
   "training_start_date": "2015-04-07",
   "training_end_date": "2026-09-24",
@@ -57,14 +57,14 @@
   "selected_strategy": "logistic_stack",
   "selected_calibration": "none",
   "blend_weights": {
-    "catboost_full": 0.07062299677629774,
-    "xgboost_full": 1.1997312791721353e-05,
-    "elastic_full": 0.36786882184275044,
-    "extra_trees_full": 0.47730855714846765,
-    "catboost_recent": 4.9120014643215064e-05,
-    "xgboost_recent": 0.00012817504584209605,
-    "catboost_modern": 0.08391967639494943,
-    "xgboost_modern": 9.065546425759913e-05
+    "catboost_full": 0.07064794117115604,
+    "xgboost_full": 1.2226104452192199e-05,
+    "elastic_full": 0.3678036679630714,
+    "extra_trees_full": 0.47729044570072554,
+    "catboost_recent": 4.9958588486075597e-05,
+    "xgboost_recent": 0.00012999952387089268,
+    "catboost_modern": 0.08397366588095552,
+    "xgboost_modern": 9.209506728226448e-05
   },
   "strategy_selection_season": 2021,
   "strategy_selection": [
@@ -152,9 +152,9 @@
       "strategy": "optimized_blend",
       "games": 2429,
       "accuracy": 0.5821325648414986,
-      "brier": 0.24094744140312083,
-      "log_loss": 0.6748424277998051,
-      "roc_auc": 0.6041944583118503
+      "brier": 0.24094760519590488,
+      "log_loss": 0.67484278867232,
+      "roc_auc": 0.6041910482940362
     },
     {
       "strategy": "logistic_stack",
@@ -172,8 +172,8 @@
     {
       "model": "logistic",
       "games": 2430,
-      "log_loss": 0.6731836022045513,
-      "brier": 0.24006753049770102,
+      "log_loss": 0.6731836022045737,
+      "brier": 0.2400675304977253,
       "top30_accuracy": 0.6515775034293553,
       "top30_games": 729,
       "roc_auc": 0.5521683651912319
