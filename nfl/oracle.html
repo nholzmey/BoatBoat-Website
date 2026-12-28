@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFL Oracle · BoatBoat</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2f;--panel2:#17243a;--text:#ecf3ff;--muted:#a4b6d0;--line:#2b3b55;--accent:#c2acff;--shade:#2e2851;--good:#57e0a5;--warn:#f4c95d;--bad:#ff9696}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#08101d,#0e1728 570px,#0b1220);min-height:100vh;color:var(--text);font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1400px;margin:auto;padding:22px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+.nav a,button,select{color:var(--text);font:inherit;text-decoration:none;border:1px solid var(--line);border-radius:10px;background:#0e1829;padding:9px 13px;cursor:pointer}
+.nav a.active,button[aria-pressed=true]{background:#203657;border-color:#4c78aa;color:#fff}
+:is(button,a,select,summary):hover{border-color:var(--accent);color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.035em}h2{font-size:19px;letter-spacing:-.015em}h3{font-size:15px}
+.muted,.small,.label{color:var(--muted)}.small,.label,small{font-size:12px}.label{font-weight:550}.green{color:var(--good)}.blue{color:var(--accent)}.amber{color:var(--warn)}.red{color:var(--bad)}
+.head,.between,.toolbar,.group,.odds,.pick,.row,.tip,.team,.edge,.meet{display:flex;align-items:center;gap:9px}
+.head,.between,.toolbar,.pick,.row,.edge{justify-content:space-between}.head,.toolbar,.group,.between{flex-wrap:wrap}.head{align-items:flex-end;gap:12px}
+.head h1{display:flex;align-items:center;gap:10px}.head svg{width:31px;height:31px}
+#status{font-size:12px}.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.metric,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0}
+.metric{padding:12px 15px;display:flex;flex-direction:column;justify-content:center}.metric b{font-size:21px;letter-spacing:-.025em}.metric span{font-size:12px;color:var(--muted)}
+.toolbar{margin:18px 0 13px}.toolbar button,.toolbar select{padding:7px 11px;font-size:13px;border-radius:8px}
+.sort{display:flex;gap:9px;align-items:center}.sort select{max-width:100%}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(417px,100%),1fr));gap:14px;align-items:start}
+.card{padding:15px;box-shadow:0 6px 22px #0003;min-width:0}
+.kicker{font-size:12px;color:var(--muted);font-weight:550}
+.tag{font-size:10.5px;font-weight:750;text-transform:uppercase;letter-spacing:.045em;padding:3px 8px;border-radius:99px;background:#22334f;color:#bed8ff}
+.tag.green{color:#8cf0ba;background:#123d2d}.tag.red{background:#4a2328;color:#ffaaaa}.tag.amber{background:#45381c;color:#ffdf8b}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:13px 0;gap:7px}
+.team{min-width:0;line-height:1.25;gap:10px}.team.right{justify-content:flex-end;text-align:right}
+.team strong{font-size:17px;display:block;letter-spacing:-.02em}.city{font-size:12px;color:var(--muted);display:block}
+.logo{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 4px #0006);flex:0 0 auto}.abbr{display:inline-grid;place-items:center;color:var(--muted);background:#203657;border-radius:50%;font-weight:bold;font-size:12px;width:39px;height:39px}
+.middle{font-size:18px;font-weight:700;white-space:nowrap;text-align:center}.middle.at{font-size:13px;color:var(--muted)}
+.pick{background:var(--panel2);border-radius:10px;padding:10px 12px 11px;gap:7px}.pick strong{display:block;font-size:17px;letter-spacing:-.02em}.pick .prob{font-size:24px;letter-spacing:-.045em;color:var(--accent)}
+.lean{display:flex;justify-content:space-between;font-size:12px;font-weight:620;margin:10px 0 5px}
+.bar{display:flex;height:6px;gap:3px;overflow:hidden;border-radius:5px;background:#101a2d}.bar span{background:#425777}.bar .lead{background:#5dd4b9}
+.result{margin-top:10px;padding:8px 10px;border-radius:7px;background:#0c1627;border-left:3px solid currentColor;font-weight:600}
+.odds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:11px}
+.pill{text-align:center;background:#0c1627;border:1px solid var(--line);border-radius:8px;padding:6px 3px}.pill .small{font-size:11.5px}.pill b{display:block;font-size:14px}
+.bet{margin-top:9px;padding:7px 9px;border-left:3px solid var(--accent);background:#0c1627;font-size:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}summary::marker{font-size:12px}
+.card details{margin-top:11px;border-top:1px solid var(--line);padding-top:10px}
+.card summary{font-size:13px}.card summary span{float:right;color:var(--muted);font-weight:500;font-size:12px}
+.row{padding:5px 0;font-size:13px}.row span:first-child{color:var(--muted)}
+.block{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.detail h3{margin:12px 0 4px}.detail p{margin:9px 0}
+.expert{display:grid;grid-template-columns:minmax(92px,1.1fr) 1.2fr 78px;gap:8px;align-items:center;font-size:12px;padding:4px 0}
+.expert .bar{background:#344663;height:5px}.expert b{text-align:right;font-size:12px;font-weight:600}
+.panel{padding:16px;margin-top:18px}.panel p{margin:11px 0;max-width:90ch}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:13px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--muted)}td:first-child,th:first-child{text-align:left;padding-left:2px}
+.scroll{overflow:auto}.section{margin:28px 0 8px}.section .small{margin-top:3px}
+.charts,.audit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(415px,100%),1fr));gap:14px}.chart img{max-width:100%;margin-top:12px;border-radius:8px}
+.audit>div{min-width:0}.audit h3{margin:14px 0 6px}
+.empty{padding:26px;text-align:center;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1;color:var(--muted)}
+.foot{font-size:12px;color:var(--muted);line-height:1.65;padding:20px 0 30px}.foot a{color:var(--accent)}
+[hidden]{display:none!important}
+@media(max-width:900px){.summary{grid-template-columns:repeat(6,1fr)}.metric{grid-column:span 2}.metric:nth-child(n+4){grid-column:span 3}.wrap{padding:16px}.head h1{font-size:26px}}
+@media(max-width:600px){.wrap{padding:12px}.nav{gap:6px;margin-bottom:19px}.nav a{font-size:12.5px;border-radius:8px;padding:7px 9px}.head h1{font-size:24px}.summary{gap:6px;margin:13px 0}.metric{padding:9px}.metric b{font-size:18px}.metric span{font-size:11px}.team{gap:5px}.team strong{font-size:15px}.city{font-size:11px}.logo{width:34px;height:34px}.card{padding:12px}.pick strong{font-size:16px}.pick .prob{font-size:22px}.toolbar .group{gap:5px}.toolbar button{padding:6px 8px}.panel{padding:12px}.toolbar{margin-top:12px}#status{font-size:11px}.sort{width:100%;justify-content:space-between}}
+@media(max-width:380px){.logo{width:29px;height:29px}.team strong{font-size:13px}.city{font-size:10px}.middle{font-size:14px}.metric span{font-size:10px}.metric b{font-size:16px}.head h1{font-size:22px}.pick strong{font-size:14px}}
+
+.nav a.active,button[aria-pressed=true]{background:#123737;border-color:#30947f;color:#bafff0}
+.pick{background:linear-gradient(115deg,#172940,#133334)}
+.compare,.conditions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;font-size:12px}
+.compare{padding:9px 0 0;color:var(--muted)}.delta{font-weight:650}
+.conditions{padding-top:10px;margin-top:10px;border-top:1px solid #253751;color:#e1eafa}
+.conditions>span:first-child{font-weight:600}.sub{border-top:1px solid var(--line);margin-top:13px;padding-top:2px}
+h4{margin:12px 0 4px;font-size:13px;font-weight:600;color:#c2ddf3}
+.detail .logo{width:30px;height:26px;vertical-align:middle;margin-right:5px}
+.detail .row b{text-align:right}.detail .row{gap:12px}.games{align-items:stretch}
+.card{display:flex;flex-direction:column}.card details{margin-top:auto}.card>.conditions{margin-bottom:10px}
+.card>.bet{margin:0 0 9px}.card .result{margin-bottom:9px}
+.card:has(details[open]){align-self:start}.games:has(details[open]){align-items:start}
+.card .tag{white-space:nowrap}.tag.sky{color:var(--accent);background:#0e3636}
+@media(max-width:500px){.conditions,.compare{font-size:11px}.card summary span{font-size:11px}.detail .row{font-size:12px}.detail .logo{height:22px;width:24px}}
+@media(max-width:365px){.card summary span{float:none;display:block;margin:5px 0 0 14px}.team strong{overflow-wrap:anywhere}.nav a{font-size:12px}}
+
+.head select,.toolbar select{height:36px;min-height:36px;font:13px Arial,sans-serif;line-height:normal;padding:0 31px 0 12px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) center,calc(100% - 10px) center;background-size:5px 5px;background-repeat:no-repeat}
+.head svg{display:block;flex-shrink:0;align-self:center}.head h1{line-height:1.35;margin-bottom:4px}
+.card summary{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.card summary:before{content:"+";font-size:17px;margin-right:2px;color:var(--accent)}
+.card details[open]>summary:before{content:"−"}.card summary span{margin-left:auto;white-space:nowrap}
+.nav a.active,button[aria-pressed=true]{color:var(--accent);background:var(--shade);border-color:var(--accent)}
+.pick{background:linear-gradient(115deg,#172940,var(--shade))}.bar .lead{background:var(--accent)}.prob,.blue{color:var(--accent)}
+.source{display:grid;grid-template-columns:minmax(0,1.25fr) 1fr 1fr;align-items:center;gap:7px;font-size:12px;margin:9px 0}.source b{font-size:12px;white-space:nowrap;font-weight:600}
+.source>div{position:relative;display:flex;justify-content:flex-end;align-items:center;background:#192a42;border-radius:4px;overflow:hidden;height:22px}
+.source i{position:absolute;left:0;top:0;height:100%;background:var(--accent);opacity:.45}
+.source em{font-style:normal;font-weight:650;z-index:1;margin-right:4px}.source.legend{font-size:11px;color:var(--muted)}.legend span:last-child{text-align:right}
+.reserve{padding:6px 0;margin:4px 0;border-bottom:1px solid #253751}.reserve .row{font-size:12px;margin:3px 0}.reserve .row:first-child span{color:var(--text);font-weight:650}
+.row>*{min-width:0;overflow-wrap:anywhere}.row b{max-width:60%}.card>.conditions{min-height:34px}.small{line-height:1.5}
+@media(max-width:440px){.source b,.source{font-size:11px}.source{grid-template-columns:1.2fr 1fr .9fr}.nav{gap:5px}.nav a{padding:7px 9px}.team strong{font-size:14px;overflow-wrap:anywhere}.team{gap:4px}}
+</style></head>
+<body><main class="wrap">
+<nav class="nav" aria-label="NFL models">
+<a href="index.html" data-k="all_years">All Years</a><a href="2021-plus.html" data-k="recent">2021+</a><a href="reward.html" data-k="reward">Reward</a><a href="comparison.html" data-k="comparison">Comparison</a><a href="savant.html" data-k="savant">Savant Fusion</a><a href="apex.html" data-k="apex">Apex</a><a href="atlas.html" data-k="atlas">Atlas</a><a href="titan.html" data-k="titan">Titan</a><a href="oracle.html" data-k="oracle" class="active" aria-current="page">Oracle</a><a href="postseason.html">Postseason</a><a href="../mlb/index.html">MLB</a>
+</nav>
+<div class="head">
+<div><h1><svg style="color:var(--accent)" viewBox="0 0 32 32" aria-hidden="true"><path d="M1.8 16Q16 -5 30.2 16Q16 37 1.8 16Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="5.7" fill="currentColor"/></svg>NFL Oracle</h1><div class="muted" id="subtitle">Loading weekly predictions…</div></div>
+<div class="group"><span class="muted" id="status" aria-live="polite"></span><select id="week" aria-label="Prediction week" hidden></select></div></div>
+<div id="summary" class="summary"></div>
+<div id="tools" class="toolbar" hidden>
+<div class="group" role="group" aria-label="Game status"><button data-filter="all" aria-pressed="true">All games</button><button data-filter="pre" aria-pressed="false">Upcoming</button><button data-filter="live" aria-pressed="false">Live</button><button data-filter="final" aria-pressed="false">Final</button><button data-filter="different" aria-pressed="false">Split picks</button></div>
+<div class="sort"><span class="small" id="shown"></span><select id="sort" aria-label="Sort games"><option value="first">Upcoming first</option><option value="time">Kickoff time</option><option value="high">Highest confidence</option><option value="low">Closest calls</option><option value="swing">Most disagreement</option></select></div>
+</div>
+<div class="games" id="games"></div>
+<section id="record" hidden></section>
+<details class="panel" id="audit" hidden><summary>Model validation and historical results</summary><div id="validation"></div></details>
+<footer class="foot" id="footer"></footer>
+</main>
+<!--ORACLE_EMBED-->
+<script src="nfl-logos.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), pct=v=>v==null?"—":(100*v).toFixed(1)+"%", num=(v,d=1)=>v==null?"—":Number(v).toFixed(d), sign=(v,d=0)=>v==null?"—":(v>0?"+":"")+num(v,d);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const snapshot=window.ORACLE_PREVIEW||null, embeds=window.ATLAS_LOGOS||{};
+const roundNames={REG:"Regular season",WC:"Wild Card",DIV:"Divisional round",CON:"Conference championships",SB:"Super Bowl",POST:"Playoffs"};
+let current=null,archive=[],active=null,filter="all",busy=false;
+const weekID=w=>String(w.season)+"-"+String(w.week);
+const timeStamp=s=>new Date(s).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short",timeZone:"America/Chicago"});
+function imageFor(code){return window.nflLogo(code,'logo')}
+function team(g,side){
+ const words=String(g[side+"_team"]||"TBD").split(" "), name=words.pop(),logo=imageFor(g[side+"_team_abbr"]);
+ const label='<div><span class="city">'+esc(words.join(" "))+'</span><strong>'+esc(name)+'</strong></div>';
+ return '<div class="team '+(side==="home"?"right":"")+'">'+(side==="home"?label+logo:logo+label)+'</div>';
+}
+function kickoff(g){
+ if(g.kickoff_utc)return timeStamp(g.kickoff_utc);
+ return esc(g.gameday)+" · "+esc(g.gametime||"TBD")+" ET";
+}
+function row(l,r){return '<div class="row"><span>'+esc(l)+'</span><b>'+esc(r)+'</b></div>'}
+function pill(l,r){return '<div class="pill"><span class="small">'+esc(l)+'</span><b>'+esc(r)+'</b></div>'}
+function metric(l,v){return '<div class="metric"><span>'+esc(l)+'</span><b>'+esc(v)+'</b></div>'}
+function edge(v,h,a,d=1,suffix=""){return v==null?"—":(v===0?"Even":(v>0?h:a)+" +"+num(Math.abs(v),d)+suffix)}
+const inputs=g=>Object.entries(g.ensemble?.p||{});
+function switched(g){return inputs(g).some(([k,p])=>(p>=.5)!==g.home_pick)}
+function diff(g){const z=inputs(g).map(t=>t[1]);return z.length?Math.max(...z)-Math.min(...z):0}
+function support(g){
+ const a=inputs(g);
+ return a.filter(([k,p])=>(p>=.5)===g.home_pick).length+" of "+a.length
+}
+function bridge(g,h,a){
+ const c=g.context,w=c.weather, e=g.ensemble;
+ const temp=w.applied?num(w.temp_f,0)+'°F · '+num(w.wind_mph,0)+' mph':w.note;
+ const tag=g.simulation?'Components':'Models';
+ return '<div class="compare"><span>'+tag+' backing '+esc(g.home_pick?h:a)+' · '+support(g)+'</span><span class="delta '+(switched(g)?'amber':'blue')+'">'+num(diff(g)*100)+' pp range</span></div>'+
+ '<div class="conditions"><span>'+esc(c.away.qb)+' <span class="muted">/</span> '+esc(c.home.qb)+'</span><span class="muted">'+esc(temp)+'</span></div>';
+}
+function detail(g,h,a){
+ const c=g.context,w=c.weather,s=g.simulation,e=g.ensemble;
+ const label=s?'Component':'Model', n=inputs(g).length;
+ const breakdown=inputs(g).sort((x,y)=>e.weights[y[0]]-e.weights[x[0]]).map(([k,p])=>{
+   const name=e.labels?.[k]||k, wt=e.weights[k], agrees=(p>=.5)===g.home_pick;
+   return '<div class="source"><span>'+esc(name)+'</span><b class="'+(agrees?'blue':'amber')+'">'+esc(p>=.5?h:a)+' '+pct(Math.max(p,1-p))+'</b><div><i style="width:'+Number(wt*100)+'%"></i><em>'+pct(wt)+'</em></div></div>'
+ }).join("");
+ const explain=s?'The bars show relative model weights. Titan combines win odds with a separate adjustment for lineup and weather.':
+ 'Oracle uses each model’s home win probability, adjusts its weight for this matchup, then calibrates the result. The Comparison model’s majority pick can differ from its mean probability.';
+ const swing=s?'':Object.entries(e.factors||{}).filter(x=>Number(x[1])>.20).map(x=>x[0]).join(" · ");
+ const keys='<h3>'+label+' weights</h3><div class="source legend"><span>'+label+'</span><span>Leans toward</span><span>Weight</span></div>'+breakdown+
+ '<p class="small">'+explain+' The range is the difference between the highest and lowest win probability for the same team, in percentage points.</p>'+
+ (swing?row("Active factors",swing):"")+(!s&&n<8?'<p class="amber">Only '+n+' inputs available. Weights have been rescaled.</p>':"");
+ const unit=(tm,p,op)=>{
+   const t=p.travel,r=p.race;
+   const expected=['RB','WR','FR','DB'].map(pos=>(p.projections||[]).find(v=>v.position===pos&&v.expected_share>0)).filter(Boolean);
+   const lines=p.replacements.map(x=>'<div class="reserve">'+row(x.player+" · "+x.position,x.status)+
+     row('Possible replacement',x.backup)+(x.backup==='Unresolved'?'':row('High-usage games / appearances',x.prior_starts+' / '+x.games))+'</div>').join('');
+   return '<div class="sub"><h3>'+imageFor(tm)+esc(tm)+' personnel</h3>'+row('Quarterback',p.qb+' · '+p.status)+
+     (p.previous&&p.previous!==p.qb?row('Previous QB',p.previous):'')+row('Offensive line continuity',pct(p.line))+
+     row('Same projected starting five',pct(p.ol_combinations))+
+     (expected.length?'<h4>Projected share of unit snaps</h4>'+expected.map(v=>row(v.player+' · '+v.position,pct(v.expected_share))).join(''):'')+
+     '<h4>Availability · '+esc(p.availability)+'</h4>'+
+     (lines||'<p class="small">'+(p.availability==="Unavailable"?"No recent injury feed.":"No major absences flagged among high-usage players.")+'</p>')+
+     '<h4>'+esc(tm)+' offense vs. '+esc(op)+' defense</h4>'+
+     row('Opponent QB hit or sack rate',pct(p.pressure))+row('Five or more pass rushers',pct(p.blitz))+
+     row('Passing EPA vs. 5+ rushers',sign(p.vs_rush,2))+row('Rushing EPA vs. 8+ in box',sign(p.vs_box,2))+
+     (p.coverage_year?row('Opponent man coverage · through '+p.coverage_year,pct(p.man))+row('EPA vs. man / zone',sign(p.vs_man,2)+' / '+sign(p.vs_zone,2)):'')+
+     row('Estimated red zone TD rate',pct(p.red))+
+     '<h4>Travel and workload</h4>'+row('Travel from home',t.miles.toLocaleString('en-US')+' mi · '+t.zones+' time zones')+
+     row('Days between games',t.days)+row('Prior game plays',t.prev_snaps+(t.overtime?' · OT':''))+
+     (t.road?row('Consecutive trips',t.road):'')+
+     (r.scenarios?'<h4>Playoff outlook</h4>'+row('Playoff chance',pct(r.chance))+row('With win / loss',pct(r.if_win)+' / '+pct(r.if_loss))+
+     row('Division / first seed',pct(r.division)+' / '+pct(r.top))+(r.rest_risk?'<p class="amber">Limited seeding upside. Starter rest is possible.</p>':''):'')+'</div>'
+ };
+ const scoring=s?'<div class="sub"><h3>Possession forecast</h3>'+row('Projected score',a+' '+num(g.projected_away_points)+' · '+h+' '+num(g.projected_home_points))+
+    row('Drives per team',num(s.pace))+row('Within seven points',pct(s.close))+row('Weather effect on total',sign(s.weather_total,1)+' pts')+
+    row('Weather effect on '+h+' margin',sign(s.weather_margin,2)+' pts')+
+    '<p class="small">Titan estimates the distribution of regulation scores across 6 to 16 drives per team. It splits ties evenly for the win estimate.'+
+    ((g.home_margin>=0)!==g.home_pick?' The margin and win models favor different teams.':'')+'</p></div>':'';
+ const field='<div class="sub"><h3>Stadium and officials</h3>'+row('Surface / elevation',c.surface+' · '+c.elevation.toLocaleString('en-US')+' ft')+
+    (w.applied?row('Kickoff forecast',num(w.temp_f)+'°F')+row('Wind / peak gust',num(w.wind_mph)+' / '+num(w.gust_mph)+' mph')+
+    (w.bearing!=null?row("Wind from / field axis",w.bearing+"° / "+(w.field_axis==null?"unknown":w.field_axis+"°")):'')+
+    (w.crosswind_mph!=null?row('Crosswind',num(w.crosswind_mph)+' mph'):'')+row('Precipitation',num(w.precip_mm)+' mm/h')+
+    (w.snow_cm!=null?row('Snow over three hours',num(w.snow_cm)+' cm'):''):row('Weather',w.note))+
+    row('Referee',c.referee||'Unconfirmed')+(c.prior_games?row('Experimental penalty estimate',num(c.flags)+' per game'):'')+'</div>';
+ return '<details data-game="'+esc(g.game_id)+'"><summary>'+(s?'Matchup details':'Model breakdown')+' <span>'+n+' '+label.toLowerCase()+'s</span></summary><div class="detail">'+keys+scoring+
+    (!s?'<p class="small">The following matchup information comes from Titan, one of Oracle’s inputs.</p>':'')+
+    unit(a,c.away,h)+unit(h,c.home,a)+field+
+    '<p class="small">Inputs checked '+esc(timeStamp(c.observed))+' · Replacement projections use prior usage and depth charts. The starting five estimate measures the share of recent games with the same five primary linemen. A high-usage game means at least 55% of unit snaps or an estimated equivalent. EPA is expected points added per play. FR means defensive front, and DB means defensive back. The range uses percentage points (pp).'+
+    (c.home.race.scenarios?' Playoff odds use 3,000 season simulations with simplified tiebreakers. They are estimates, including at 0% and 100%.':'')+'</p></div></details>';
+}
+
+function card(g){
+ const a=g.away_team_abbr,h=g.home_team_abbr,pre=!g.is_final&&!g.is_live,live=g.is_live;
+ const has=g.home_win_probability!=null&&g.predicted_winner;
+ let badge=g.is_final?"Final":live?"Live":g.pick_locked?"Score pending":g.context?.neutral?"Neutral site":"Scheduled", color=live?"amber":"";
+ const done=g.prediction_result;
+ if(g.is_final){
+   if(done==="correct"){badge="Correct";color="green"}
+   else if(done==="incorrect"){badge="Incorrect";color="red"}
+   else badge=g.is_tie?"Tie":"Unscored";
+ }
+ const score=pre?"@":esc(g.away_score??"—")+" – "+esc(g.home_score??"—");
+ const head='<div class="between kicker"><span>'+kickoff(g)+'</span><span class="tag '+color+'">'+esc(badge)+'</span></div>'+
+ '<div class="teams">'+team(g,"away")+'<div class="middle '+(pre?"at":"")+'">'+score+'</div>'+team(g,"home")+'</div>';
+ const result=g.is_final?'<div class="result '+color+'">'+(g.is_tie?"Final · Tie":"Final · "+esc(g.actual_winner||"Result pending"))+'</div>':live?'<div class="result amber">'+esc(g.game_status||"In progress")+'</div>':"";
+ if(!has)return '<article class="card" style="align-self:start">'+head+'<div class="pick muted">'+(g.pick_locked?'No pick was saved before kickoff. This game is ungraded.':'Waiting for current pregame inputs.')+'</div>'+result+'</article>';
+ const margin=edge(g.home_margin,h,a).replace(" +"," by ");
+ const pick='<div class="pick"><div><div class="label">'+(g.pick_locked?"Locked pick":"Pick")+'</div><strong>'+esc(g.predicted_winner)+'</strong></div><b class="prob">'+pct(g.prediction_confidence)+'</b></div>'+
+ '<div class="lean"><span class="'+(!g.home_pick?"blue":"muted")+'">'+esc(a)+' '+pct(g.away_win_probability)+'</span><span class="muted">Win probability</span><span class="'+(g.home_pick?"blue":"muted")+'">'+esc(h)+' '+pct(g.home_win_probability)+'</span></div>'+
+ '<div class="bar"><span class="'+(!g.home_pick?"lead":"")+'" style="flex:'+Number(g.away_win_probability)+'"></span><span class="'+(g.home_pick?"lead":"")+'" style="flex:'+Number(g.home_win_probability)+'"></span></div>'+
+ '<div class="between small" style="padding-top:8px"><span>Titan <b style="color:var(--text)">'+esc(g.ensemble.p.titan>=.5?h:a)+' '+pct(Math.max(g.ensemble.p.titan,1-g.ensemble.p.titan))+'</b></span><span>Oracle difference <b style="color:var(--text)">'+sign((g.home_pick?1:-1)*(g.home_win_probability-g.ensemble.p.titan)*100,1)+' pp</b></span></div>';
+ const get=k=>g["current_"+k]??g["pregame_"+k];
+ const odds='<div class="odds">'+pill(a+" ML",sign(get("away_moneyline")))+pill(h+" ML",sign(get("home_moneyline")))+pill("FanDuel total",get("total")??"—")+'</div>';
+ const bet=g.simulated_bet_team?'<div class="bet">Simulated $'+num(g.simulated_bet_stake,0)+' · '+esc(g.simulated_bet_team)+' '+sign(g.simulated_bet_moneyline)+' · '+esc(g.simulated_bet_status)+(g.simulated_bet_profit_loss==null?"":" · $"+sign(g.simulated_bet_profit_loss,2))+'</div>':"";
+ return '<article class="card">'+head+pick+bridge(g,h,a)+result+(get("away_moneyline")!=null?odds:"")+bet+detail(g,h,a)+'</article>';
+}
+function render(){
+ if(!active)return;
+ const list=active.games||[], graded=list.filter(g=>typeof g.prediction_correct==="boolean"),
+ best=list.filter(g=>g.predicted_winner&&!g.pick_locked).sort((a,b)=>b.prediction_confidence-a.prediction_confidence)[0];
+ $("subtitle").textContent=active.season+" · Week "+active.week+" · "+(roundNames[active.game_type]||active.game_type);
+ $("summary").innerHTML=metric("Games",list.length)+metric("Live",list.filter(g=>g.is_live).length)+metric("Completed",list.filter(g=>g.is_final).length)+metric("Correct / graded",graded.length?graded.filter(g=>g.prediction_correct).length+" / "+graded.length:"—")+(best?metric("Top probability",(best.home_pick?best.home_team_abbr:best.away_team_abbr)+" · "+pct(best.prediction_confidence)):metric("Week accuracy",graded.length?pct(graded.filter(g=>g.prediction_correct).length/graded.length):"—"));
+ const games=list.filter(g=>filter==="all"||(filter==="different"&&switched(g))||(filter==="pre"&&!g.is_final&&!g.is_live&&!g.pick_locked)||(filter==="live"&&g.is_live)||(filter==="final"&&g.is_final));
+ const sort=$("sort").value;
+ if(sort!=='first')games.sort((x,y)=>sort==="time"?String(x.kickoff_utc||x.gameday).localeCompare(String(y.kickoff_utc||y.gameday)):sort==="low"?(x.prediction_confidence??2)-(y.prediction_confidence??2):sort==="swing"?diff(y)-diff(x):(y.prediction_confidence||0)-(x.prediction_confidence||0));
+ if(sort==='first')games.sort((x,y)=>Number(x.is_final)-Number(y.is_final)||String(x.kickoff_utc||x.gameday).localeCompare(String(y.kickoff_utc||y.gameday)));
+ const keep=new Set(Array.from(document.querySelectorAll("details[data-game][open]"),d=>d.dataset.game));
+ $("shown").textContent=games.length+" of "+list.length+" games";
+ $("games").innerHTML=games.map(card).join("")||'<div class="empty">No games match this filter.</div>';
+ document.querySelectorAll("details[data-game]").forEach(d=>{if(keep.has(d.dataset.game))d.open=true});
+ $("tools").hidden=false;
+ $("status").textContent=(snapshot?"Snapshot · ":active!==current?"Archived · ":"Updated · ")+timeStamp(active.generated_at);
+}
+function choose(filterKey){
+ filter=filterKey;
+ document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(filter===b.dataset.filter)));
+ render();
+}
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>choose(b.dataset.filter));
+$("sort").onchange=render;
+$("week").onchange=()=>{active=[current,...archive].find(w=>weekID(w)===$("week").value)||current;choose("all")};
+function report(){
+ const v=current.evaluation,t=current.training;
+ if(!v||!t)return;
+ $("audit").hidden=false;
+ $("validation").innerHTML='<h3>2026 · Weeks 1–14</h3><p>Oracle combines the existing seven forecasts and Titan. It learns matchup-specific weights from ' + Number(t.n).toLocaleString('en-US') + ' graded games with all eight inputs through '+esc(t.through||'the prior week')+'.</p>'+
+ '<div class="summary">'+metric('Correct',v.wins+' / '+v.games)+metric('Accuracy',pct(v.wins/v.games))+metric('Brier score',num(v.brier,4))+'</div>'+
+ '<p class="small">These historical forecasts use information from earlier games. They exclude ties and live adjustments that could not be reconstructed before kickoff. Lower Brier scores mean smaller probability errors. Forward results are tracked separately from the installation date.</p>';
+ const settled=[current,...archive].flatMap(w=>w.games).filter(g=>typeof g.prediction_correct==="boolean");
+ $("record").hidden=!settled.length||!!snapshot;
+ if(!$("record").hidden){
+   const images=[["accuracy","Weekly accuracy"],["team_accuracy","Team accuracy"]];
+   if(settled.some(g=>["won","lost"].includes(g.simulated_bet_status)))images.push(["betting","Simulated cumulative profit / loss"]);
+   $("record").innerHTML='<div class="section"><h2>Forward record</h2><div class="small">'+settled.filter(g=>g.prediction_correct).length+' correct in '+settled.length+' graded games · Only picks recorded before kickoff count.</div></div><div class="charts">'+images.map(([n,label])=>'<div class="chart panel"><h3>'+label+'</h3><img alt="'+label+'" loading="lazy" src="charts/'+n+'_oracle.png?v='+encodeURIComponent(current.generated_at)+'" onerror="this.parentNode.hidden=true"></div>').join("")+'</div>';
+ }
+ $("footer").innerHTML=(snapshot?"Saved weekly snapshot. Live updates and simulated bets are disabled here. ":"Live scores refresh every minute when new data is published. ")+
+ 'All bets are simulated. Weather by <a href="https://open-meteo.com/">Open-Meteo</a>. Times are Central.<br>Game data from <a href="https://github.com/nflverse/nflverse-data">nflverse</a> · Injury data and team marks via <a href="https://www.espn.com/nfl/teams">ESPN</a> · Charting via FTN Data · Referee assignments via <a href="https://www.footballzebras.com/">Football Zebras</a>.';
+}
+async function jsonFile(name){
+ const r=await fetch(name+"?v="+Math.floor(Date.now()/60000),{cache:"no-store"});
+ if(!r.ok)throw Error("Missing export");
+ return r.json();
+}
+async function load(){
+ if(busy)return;
+ busy=true;
+ try{
+  const [payload,old]=snapshot?[snapshot,[]]:await Promise.all([jsonFile("week_predictions_oracle.json"),jsonFile("week_predictions_oracle_history.json").catch(()=>archive)]);
+  if(!Array.isArray(payload.games))throw Error("Invalid export");
+  const prev=active&&active!==current?weekID(active):null;
+  current=payload;archive=Array.isArray(old)?old.filter(w=>weekID(w)!==weekID(current)):[];active=archive.find(w=>weekID(w)===prev)||current;
+  $("week").innerHTML=[current,...archive].map(w=>'<option value="'+esc(weekID(w))+'">'+esc(w.season)+' · W'+esc(w.week)+(w===current?' (current)':'')+'</option>').join("");
+  $("week").value=weekID(active);$("week").hidden=archive.length===0;
+  render();report();
+ }catch(e){
+  $("status").textContent="Waiting for an export";
+  if(!current){$("subtitle").textContent="NFL weekly predictions";$("games").innerHTML='<div class="empty">The first Oracle forecast has not arrived. This page will check again automatically.</div>'}
+  else $("status").textContent="Refresh unavailable · Showing saved data from "+timeStamp(active.generated_at);
+ }finally{busy=false}
+}
+load();if(!snapshot)setInterval(load,60000);
+</script></body></html>
