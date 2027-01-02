@@ -1,7 +1,7 @@
 {
   "model_name": "Savant Fusion v3",
   "version": 3,
-  "trained_at": "2027-01-01T04:35:43",
+  "trained_at": "2027-01-02T04:35:21",
   "training_games": 27409,
   "training_start_date": "2015-04-07",
   "training_end_date": "2026-09-24",
@@ -57,14 +57,14 @@
   "selected_strategy": "elastic_full",
   "selected_calibration": "none",
   "blend_weights": {
-    "catboost_full": 0.01896485179289756,
-    "xgboost_full": 0.013344516904688446,
-    "elastic_full": 0.46572811285262306,
-    "extra_trees_full": 0.4278551827429303,
-    "catboost_recent": 0.021361339322415063,
-    "xgboost_recent": 0.02600547835764431,
-    "catboost_modern": 0.014817113663789473,
-    "xgboost_modern": 0.011923404363011748
+    "catboost_full": 0.018940426566481743,
+    "xgboost_full": 0.013325178804602019,
+    "elastic_full": 0.4658299301639493,
+    "extra_trees_full": 0.42789222766143914,
+    "catboost_recent": 0.02133487803038114,
+    "xgboost_recent": 0.02597563974063663,
+    "catboost_modern": 0.014796203628590803,
+    "xgboost_modern": 0.011905515403919039
   },
   "strategy_selection_season": 2022,
   "strategy_selection": [
@@ -152,16 +152,16 @@
       "strategy": "optimized_blend",
       "games": 2430,
       "accuracy": 0.5967078189300411,
-      "brier": 0.2386041371686461,
-      "log_loss": 0.6701307434458103,
-      "roc_auc": 0.6221244025649312
+      "brier": 0.23860419376828085,
+      "log_loss": 0.6701308590069947,
+      "roc_auc": 0.6221250829180345
     },
     {
       "strategy": "logistic_stack",
       "games": 2430,
       "accuracy": 0.5958847736625514,
-      "brier": 0.2387514912529225,
-      "log_loss": 0.6703617523049074,
+      "brier": 0.23875149125292255,
+      "log_loss": 0.6703617523049075,
       "roc_auc": 0.6215318150119912
     }
   ],
@@ -172,8 +172,8 @@
     {
       "model": "logistic",
       "games": 2430,
-      "log_loss": 0.6860280308767746,
-      "brier": 0.24647714863678438,
+      "log_loss": 0.6860280308768374,
+      "brier": 0.24647714863681466,
       "top30_accuracy": 0.6117969821673526,
       "top30_games": 729,
       "roc_auc": 0.5637142857142857
@@ -190,7 +190,7 @@
     {
       "model": "extra_trees",
       "games": 2430,
-      "log_loss": 0.684772331495495,
+      "log_loss": 0.6847723314954951,
       "brier": 0.24586732560374158,
       "top30_accuracy": 0.6159122085048011,
       "top30_games": 729,
